@@ -2,7 +2,7 @@ import streamlit as st, matplotlib.pyplot as plt, pandas as pd, folium
 from streamlit_folium import st_folium
 
 from database import create_connection, load_activities_dataframe
-from analysis import prepare_features, weekly_stats, monthly_stats, global_statistics, pace_to_string, personal_records
+from analysis import prepare_features, weekly_stats, monthly_stats, global_statistics, pace_to_string, personal_records, predict_race_times
 from visualization import plot_weekly_distance, plot_weekly_elevation, plot_weekly_heart_rate, plot_weekly_pace
 from garmin_client import get_credentials, connect_to_garmin, get_activity_details
 from visualization import create_activity_map
@@ -130,8 +130,32 @@ col3.metric(
     f'{records["highest_elevation"]["elevation_gain_m"]} m',
     records["highest_elevation"]["date"].strftime("%d/%m/%Y")
 )
+#####################################################################################################
+# Partie affichage des prédictions de course avec la formule de Riegel
+predictions = predict_race_times(df)
+st.subheader("🎯 Temps estimés (Reigel)")
 
+col1, col2, col3, col4 = st.columns(4)
 
+col1.metric(
+    "5 km",
+    predictions["5k"]["predicted_time"]
+)
+
+col2.metric(
+    "10 km",
+    predictions["10k"]["predicted_time"]
+)
+
+col3.metric(
+    "Semi-marathon",
+    predictions["half_marathon"]["predicted_time"]
+)
+
+col4.metric(
+    "Marathon",
+    predictions["marathon"]["predicted_time"]
+)
 ######################################################################################################
 # Partie affichage de la carte GPS  
 

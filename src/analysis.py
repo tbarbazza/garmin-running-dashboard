@@ -122,3 +122,52 @@ def personal_records(df):
     }
 
     return records
+
+def duration_to_string(duration_min):
+    total_seconds = round(duration_min * 60)
+
+    hours = total_seconds // 3600
+    minutes = (total_seconds % 3600) // 60
+    seconds = total_seconds % 60
+
+    if hours > 0:
+        return f"{hours}:{minutes:02d}:{seconds:02d}"
+    else:
+        return f"{minutes}:{seconds:02d}"
+    
+
+def predict_race_times(df, recent_runs=20, min_distance_km=5):
+    recent_df = (
+        df.sort_values("date", ascending=False)
+          .head(recent_runs)
+    )
+
+    reference_df = recent_df[recent_df["distance_km"] >= min_distance_km]
+
+    if reference_df.empty:
+        return None
+
+    best_idx = reference_df["pace_min_per_km"].idxmin()
+    reference_run = reference_df.loc[best_idx]
+
+    reference_distance = reference_run["distance_km"]
+    reference_time = reference_run["duration_min"]
+
+    target_distances = {
+        "5k": 5,
+        "10k": 10,
+        "half_marathon": 21.0975,
+        "marathon" : 42.125,
+    }
+
+    predictions = {}
+
+    for race_name, target_distance in target_distances.items():
+        predicted_time = reference_time * (target_distance / reference_distance) ** 1.06
+
+        predictions[race_name] = {
+            "distance_km": target_distance,
+            "predicted_time_min": round(predicted_time, 2),
+            "predicted_time": duration_to_string(predicted_time)
+        }
+    return predictions
