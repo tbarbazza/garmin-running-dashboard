@@ -3,7 +3,7 @@ from dotenv import load_dotenv
 from garminconnect import Garmin
 
 def get_credentials():
-
+    ### Get email and password from .env
     load_dotenv()
     email = os.getenv("GARMIN_EMAIL_TB")
     password = os.getenv("GARMIN_PASSWORD_TB")
@@ -12,7 +12,7 @@ def get_credentials():
 
 
 def connect_to_garmin(email, password):   
-
+    ### Garminconnect API connection 
     client = Garmin(
         email,
         password,
@@ -22,11 +22,11 @@ def connect_to_garmin(email, password):
     return client
 
 def get_running_activities(client, nb_activities):
-
+    ### Get the 'nb_activities' latest activities
     return client.get_activities(0, nb_activities, activitytype="running")
 
 def clean_activities(activities):
-
+    ### Get principal datas we need
     activities_clean = []
 
     for activity in activities:

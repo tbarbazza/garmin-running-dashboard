@@ -1,5 +1,5 @@
 import pandas as pd
-
+### some functions which gives some statistics
 def total_runs(df):
     return len(df)
 
@@ -29,6 +29,7 @@ def total_duration(df):
 
 
 def pace_to_string(pace):
+    ### Just a display function
     minutes = int(pace)
     seconds = round((pace - minutes) * 60)
 
@@ -39,7 +40,7 @@ def pace_to_string(pace):
     return f"{minutes}:{seconds:02d}"
 
 def prepare_features(df):
-
+    ### Add labels to the dataframe
     df = df.copy()
 
     df["date"] = pd.to_datetime(df["date"])
@@ -70,7 +71,7 @@ def prepare_features(df):
     return df
 
 def weekly_stats(df):
-
+    ### Get stats for all week separetly
     df = df.copy()
 
     weekly = df.groupby(['iso_year', 'year', 'week_label']).agg({
@@ -85,7 +86,7 @@ def weekly_stats(df):
     return weekly
 
 def monthly_stats(df):
-
+    ### Same the previous but for months
     df = df.copy()
 
     monthly = df.groupby(['year', 'month_label']).agg({
@@ -100,6 +101,7 @@ def monthly_stats(df):
     return monthly
 
 def global_statistics(df):
+    ### Get global stats on all the activities
     stats = {
         "total_runs" : len(df),
         "total_distance" : round(float(df["distance_km"].sum()),2),
@@ -113,6 +115,7 @@ def global_statistics(df):
     return stats
 
 def personal_records(df):
+    ### Gives overall records
     records = {
         "longest_run": df.loc[df["distance_km"].idxmax()],
         "fastest_run": df.loc[df["pace_min_per_km"].idxmin()],
@@ -124,6 +127,7 @@ def personal_records(df):
     return records
 
 def duration_to_string(duration_min):
+    ### Just a display function 
     total_seconds = round(duration_min * 60)
 
     hours = total_seconds // 3600
@@ -137,6 +141,7 @@ def duration_to_string(duration_min):
     
 
 def predict_race_times(df, recent_runs=20, min_distance_km=5):
+    ### Get predictions via Reigel formula 
     recent_df = (
         df.sort_values("date", ascending=False)
           .head(recent_runs)

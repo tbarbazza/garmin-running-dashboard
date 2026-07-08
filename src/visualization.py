@@ -1,5 +1,5 @@
 import matplotlib.pyplot as plt, folium
-
+### Some functions to display charts with matplotlib
 def plot_weekly_distance(weekly_df):
     fig, ax = plt.subplots()
     ax.plot(weekly_df['week_label'], weekly_df['distance_km'])
@@ -50,6 +50,7 @@ def plot_monthly_distance(monthly_df):
     return fig
 
 def create_activity_map(gps_df):
+    ### Create map from GPS datas
     coordinates = gps_df[["lat", "lon"]].values.tolist()
 
     center_lat = gps_df["lat"].mean()

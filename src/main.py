@@ -20,6 +20,7 @@ NB_ACTIVITIES = 100
 
 ### Partie recuperation de données
 def sync_garmin_data():
+    ###Get activities from Garminconnect API connection 
     email, password = get_credentials()
     client = connect_to_garmin(email, password)
 
@@ -29,6 +30,7 @@ def sync_garmin_data():
     return dict_activities
 
 def update_database(activities):
+    ### Udpate database if there's new activities
     conn = create_connection()
 
     create_activities_table(conn)
@@ -37,7 +39,7 @@ def update_database(activities):
     return conn
 
 def run_analysis(conn):
-
+    ### Calculate some stats
     df = load_activities_dataframe(conn)
     df = prepare_features(df)
     weekly = weekly_stats(df)

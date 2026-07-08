@@ -6,7 +6,7 @@ def create_connection():
     
 
 def create_activities_table(conn):
-
+    ### Create database
     cursor = conn.cursor()
 
     sql = ''' CREATE TABLE IF NOT EXISTS activities (
@@ -31,7 +31,7 @@ def create_activities_table(conn):
 
 
 def insert_activities(conn, activities):
-
+    ### Insert new activities into the database
     cursor = conn.cursor()
 
     sql = ''' INSERT OR IGNORE INTO activities (
@@ -70,7 +70,7 @@ def insert_activities(conn, activities):
     conn.commit()
 
 def get_all_activities(conn):
-
+    ### Get all activities
     cursor = conn.cursor()
 
     sql = """
@@ -85,7 +85,7 @@ def get_all_activities(conn):
     return rows
 
 def load_activities_dataframe(conn):
-
+    ### Get the database into a pandas dataframe
     sql = """
              SELECT * 
              FROM activities
