@@ -16,14 +16,6 @@ from analysis import (
     monthly_stats,
     global_statistics)
 
-from visualization import (
-    plot_weekly_distance,
-    plot_weekly_pace,
-    plot_weekly_heart_rate,
-    plot_weekly_runs,
-    plot_weekly_elevation,
-    plot_monthly_distance)
-
 NB_ACTIVITIES = 100
 
 ### Partie recuperation de données
@@ -57,7 +49,7 @@ def main():
 
     conn = update_database(activities)
 
-    run_analysis(conn)
+    # run_analysis(conn)
 
     conn.close()
 

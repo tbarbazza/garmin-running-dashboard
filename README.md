@@ -1,10 +1,10 @@
 # 🏃 Garmin Running Dashboard
 
 ![Python](https://img.shields.io/badge/Python-3.12-blue)
-![Streamlit](https://img.shields.io/badge/Streamlit-red)
 ![SQLite](https://img.shields.io/badge/SQLite-blue)
 ![Pandas](https://img.shields.io/badge/Pandas-150458)
-![License](https://img.shields.io/badge/License-MIT-green)
+![Streamlit](https://img.shields.io/badge/Streamlit-red)
+
 
 A Python application that automatically synchronizes Garmin Connect activities, stores them in a SQLite database, performs running analyses, and displays the results through an interactive Streamlit dashboard.
 
@@ -157,11 +157,8 @@ streamlit run src/app.py
 ## 📌 Future improvements
 
 - Interactive Plotly charts
-- Training load analysis
-- Personal best detection (5K, 10K, Half Marathon)
 - Running predictions using Machine Learning
 - Automatic synchronization of new Garmin activities
-- Docker support
 
 ---
 
