@@ -12,7 +12,7 @@ A Python application that automatically synchronizes Garmin Connect activities, 
 
 ## ✨ Features
 
-- 🔄 Synchronize running activities from Garmin Connect
+- 🔄 Synchronize running activities from Garmin Connect API
 - 💾 Store activities in a SQLite database
 - 📊 Compute running statistics
 - 📅 Weekly and monthly analysis
