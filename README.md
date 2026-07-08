@@ -25,8 +25,6 @@ A Python application that automatically synchronizes Garmin Connect activities, 
 
 ## 📸 Dashboard
 
-> *(Add screenshots here)*
-
 ### Dashboard overview
 
 ![Dashboard](images/dashboard.png)
