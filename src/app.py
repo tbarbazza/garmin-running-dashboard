@@ -133,7 +133,7 @@ col3.metric(
 
 
 ######################################################################################################
-# Partie affichage de la carte GPS de l'activité la plus récente 
+# Partie affichage de la carte GPS  
 
 email, password = get_credentials()
 client = connect_to_garmin(email, password)
