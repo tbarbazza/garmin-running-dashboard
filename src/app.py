@@ -135,9 +135,6 @@ col3.metric(
 ######################################################################################################
 # Partie affichage de la carte GPS de l'activité la plus récente 
 
-latest_activity = df.sort_values("date", ascending=False).iloc[0]
-latest_activity_id = latest_activity["activity_id"]
-
 email, password = get_credentials()
 client = connect_to_garmin(email, password)
 st.subheader("🗺️ Carte GPS")
